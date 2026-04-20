@@ -1,0 +1,43 @@
+<mat-card class="shadow-sm">
+  <mat-card-header class="p-3" style="background-color: #607d8b; color: white;">
+    <mat-card-title>
+      <mat-icon style="vertical-align: middle;" class="me-2">security</mat-icon>
+      Security Settings
+    </mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content class="p-4">
+    <div class="row">
+      <div class="col-md-8 offset-md-2">
+        <h3 class="mb-4 text-center">Change Password</h3>
+
+        <form (ngSubmit)="updatePassword()">
+          
+          <mat-form-field appearance="outline" class="w-100 mb-2">
+            <mat-label>Current Password</mat-label>
+            <input matInput type="password" name="currentPass" [(ngModel)]="passwordData.currentPass" required>
+            <mat-icon matSuffix>lock</mat-icon>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="w-100 mb-2">
+            <mat-label>New Password</mat-label>
+            <input matInput type="password" name="newPass" [(ngModel)]="passwordData.newPass" required>
+            <mat-icon matSuffix>vpn_key</mat-icon>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="w-100 mb-3">
+            <mat-label>Confirm New Password</mat-label>
+            <input matInput type="password" name="confirmPass" [(ngModel)]="passwordData.confirmPass" required>
+            <mat-icon matSuffix>done_all</mat-icon>
+          </mat-form-field>
+
+          <div class="text-center">
+            <button mat-raised-button color="primary" type="submit">Update Password</button>
+            <button mat-stroked-button color="accent" type="reset" class="ms-2">Clear</button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>

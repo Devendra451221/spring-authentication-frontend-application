@@ -1,0 +1,12 @@
+mat-toolbar {
+  width: 100%;
+}
+
+.toolbar-spacer {
+  flex: 1 1 auto;
+}
+
+.app-title {
+  font-size: 18px;
+  font-weight: 500;
+}

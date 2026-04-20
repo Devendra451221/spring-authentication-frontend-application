@@ -1,0 +1,102 @@
+<div class="bootstrap-wrraper">
+  <div class="container">
+    <div class="row text-center mt-3">
+      <div class="col-md-6 offset-md-3">
+
+        <!-- Logo -->
+        <div class="container text-center mb-2">
+          <img
+            class="login-logo"
+            src="../../../assets/login.png"
+            alt="login here">
+        </div>
+
+             <div class="container mb-4">
+          <mat-card class="example-card" appearance="outlined" >
+
+            <mat-card-header>
+              <div mat-card-avatar class="example-header-image"></div>
+              <mat-card-title>Login Here!</mat-card-title>
+              <mat-card-subtitle>welcome User...</mat-card-subtitle>
+            </mat-card-header>
+
+            <!-- DEBUG OUTPUT -->
+            
+             {{loginDta | json}}
+            <!-- FORM -->
+            <form #loginForm="ngForm" (ngSubmit)="formSubmit($event)">
+
+              <mat-card-content>
+
+                <div *ngIf="errorMessage" class="alert alert-danger text-center py-2 mb-3">
+                {{ errorMessage }}
+                </div>
+
+                <!-- Email -->
+                <mat-form-field class="full-width" appearance="outline">
+                  <mat-label>Email</mat-label>
+                  <mat-icon matPrefix>email</mat-icon>
+                  <input
+                    matInput
+                    name="email"
+                    [(ngModel)]="loginDta.email"
+                    placeholder="Enter email id here..."
+                    required
+                  >
+                  <mat-hint>enter the unique email</mat-hint>
+                </mat-form-field>
+
+                 <mat-form-field class="full-width" appearance="outline">
+                  <mat-label>Password</mat-label>
+                  <mat-icon matPrefix>lock</mat-icon>
+                  <input
+                    matInput
+                    name="password"
+                    [(ngModel)]="loginDta.password"
+                    placeholder="Enter password here..."
+                    required
+                  >
+                  <mat-hint>enter the correct password</mat-hint>
+                </mat-form-field>
+                <!-- forgot password link -->
+                <div class="text-end mb-2">
+    <a routerLink="/forgot-password" class="text-decoration-none text-primary">
+      Forgot Password?
+    </a>
+  </div>
+
+              </mat-card-content>
+
+              <mat-card-actions class="text-center">
+                <button type="submit" mat-raised-button [disabled]="loginForm.invalid" color="primary">
+
+                  LOGIN
+                  <div class="text-center mt-3">
+    <a routerLink="/forgot-password" class="text-decoration-none text-primary">Forgot Password?</a>
+    </div>
+                </button>
+                <button type="reset" mat-raised-button color="accent" class="m-2">
+                  RESET
+                </button>
+              </mat-card-actions>
+
+            </form>
+
+          <button mat-raised-button color="primary" (click)="loginWithGoogle()" class="m-2">
+          <img src="https://developers.google.com/identity/images/g-logo.png" width="20" />
+          Login with Google
+          </button>
+            <button mat-raised-button color="primary" (click)="loginWithGithub()" class="m-2">
+          <img src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" width="20" />
+          Login with Github
+          </button>
+
+
+          </mat-card>
+        </div>
+        
+        </div>
+      </div>
+    </div>
+  </div>
+

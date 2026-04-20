@@ -1,0 +1,181 @@
+<div class="bootstrap-wrraper">
+  <div class="container">
+    <div class="row text-center mt-3">
+      <div class="col-md-6 offset-md-3">
+        <div class="container text-center mb-3">
+          <img
+            src="../../../assets/registration.png"
+            class="login-logo"
+            alt="register here"
+          />
+        </div>
+
+        <div class="container mb-5">
+          <mat-card class="example-card" appearance="outlined">
+            <mat-card-header>
+              <div mat-card-avatar class="example-header-image"></div>
+              <mat-card-title>Register Here!</mat-card-title>
+              <mat-card-subtitle>welcome to the portal...</mat-card-subtitle>
+            </mat-card-header>
+
+            <form (ngSubmit)="formSubmit($event)">
+              <mat-card-content>
+                <div *ngIf="errorMessage" class="alert alert-danger text-center py-2 mb-3">
+                {{ errorMessage }}
+                </div>
+                <mat-form-field class="full-width" appearance="outline">
+                  <mat-label>Name</mat-label>
+                  <mat-icon matPrefix>person</mat-icon>
+                  <input
+                    matInput
+                    name="uname"
+                    [(ngModel)]="user.uname"
+                    placeholder="Enter the name here..."
+                    required
+                  />
+                  <mat-hint>Hint</mat-hint>
+                </mat-form-field>
+
+                   <mat-form-field appearance="outline" class="w-100">
+                <mat-label>Gender</mat-label>
+                <mat-icon matPrefix>wc</mat-icon>
+                <mat-select [(ngModel)]="user.gender" name="gender" required>
+                  <mat-option *ngFor="let g of genders" [value]="g">{{ g }}</mat-option>
+                </mat-select>
+              </mat-form-field>
+
+                <mat-form-field class="full-width" appearance="outline">
+                  <mat-label>Email</mat-label>
+                  <mat-icon matPrefix>email</mat-icon>
+
+                  <input
+                    matInput
+                    type="email"
+                    name="email"
+                    [(ngModel)]="user.email"
+                    required
+                    email
+                  />
+
+                  <button
+                    mat-button
+                    matSuffix
+                    color="primary"
+                    type="button"
+                    (click)="sendOtp()"
+                    [disabled]="otpsent"
+                  >
+                    {{ otpsent ? "OTP Sent" : "Send OTP" }}
+                  </button>
+
+                  <mat-hint>Email verification required</mat-hint>
+                </mat-form-field>
+
+                <mat-form-field
+                  class="full-width"
+                  appearance="outline"
+                  *ngIf="otpsent && !emailverified"
+                >
+                  <mat-label>Enter OTP</mat-label>
+
+                  <input
+                    matInput
+                    type="text"
+                    [(ngModel)]="enteredotp"
+                    name="otp"
+                  />
+
+                  <button
+                    mat-button
+                    matSuffix
+                    color="accent"
+                    type="button"
+                    (click)="verifyOtp()"
+                  >
+                    Verify OTP
+                  </button>
+                </mat-form-field>
+
+                <p *ngIf="emailverified" style="color: green; font-weight: 500">
+                  ✔ Email verified successfully
+                </p>
+
+                <mat-form-field class="full-width" appearance="outline">
+                  <mat-label>Password</mat-label>
+                  <mat-icon matPrefix>lock</mat-icon>
+                  <input
+                    matInput
+                    type="password"
+                    name="password"
+                    [(ngModel)]="user.password"
+                    placeholder="Enter password here..."
+                    required
+                  />
+                  <mat-hint>Hint</mat-hint>
+                </mat-form-field>
+
+               <div class="row">
+                <div class="col-md-6">
+                  <mat-form-field class="w-100" appearance="outline">
+                    <mat-label>City</mat-label>
+                    <input matInput name="city" [(ngModel)]="user.address.city" required />
+                  </mat-form-field>
+                </div>
+                <div class="col-md-6">
+                  <mat-form-field class="w-100" appearance="outline">
+                    <mat-label>State / Province</mat-label>
+                    <input matInput name="state" [(ngModel)]="user.address.state" required />
+                  </mat-form-field>
+                </div>
+              </div>
+              <div class="row">
+              
+                <div class="col-md-6">
+                  <mat-form-field class="w-100" appearance="outline">
+                    <mat-label>Country</mat-label>
+                    <input matInput name="country" [(ngModel)]="user.address.country" required />
+                  </mat-form-field>
+                </div>
+              </div>
+             <h5 class="text-primary mb-3 mt-4 border-bottom pb-2">
+  <mat-icon style="vertical-align: bottom;">image</mat-icon> Profile Picture
+</h5>
+              
+              <div class="mb-4 text-start p-3 rounded bg-light border">
+                <label for="profilePic" class="form-label text-muted mb-2 fw-bold">Upload a photo (Optional)</label>
+                <input 
+                  type="file" 
+                  class="form-control" 
+                  id="profile" 
+                  accept="image/png, image/jpeg, image/jpg" 
+                  (change)="onFileSelected($event)"
+                >
+                <small class="text-muted mt-1 d-block">Max file size: 5MB. Formats: JPG, PNG.</small>
+              </div>
+
+              </mat-card-content>
+
+              <mat-card-actions class="text-center">
+                <button type="submit"
+                 mat-raised-button
+                  color="primary"
+                  [disabled]="!emailverified"  
+                  >
+                  SUBMIT
+                </button>
+                <button
+                  type="reset"
+                  mat-raised-button
+                  color="accent"
+                  class="m-2"
+                >
+                  RESET
+                </button>
+              </mat-card-actions>
+            </form>
+          </mat-card>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

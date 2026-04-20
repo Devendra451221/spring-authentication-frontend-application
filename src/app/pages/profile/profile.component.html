@@ -1,0 +1,88 @@
+<mat-card *ngIf="user" appearance="outlined" class="example-card mt-1 mb-1">
+  <mat-card-header>
+    <div mat-card-avatar class="example-header-image"></div>
+    <mat-card-title>Your Profile Details</mat-card-title>
+    <mat-card-subtitle>---x---x---x---x---x---x---x---x---</mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <div class="bootstrap-wrapper">
+      <div class="container">
+        
+        <div class="container text-center">
+          <img
+            [src]="authService.getUserProfile() || 'assets/default.png'"
+            class="profile-photo"
+            alt="profile-photo"
+            style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%;"
+          />
+          <h2 class="mt-2">{{user.uname}}</h2>
+        </div>
+        
+        <div class="row">
+          <div class="col-md-10 offset-md-1">
+            <table class="table table-striped-columns table-striped table-hover table-responsive mt-3">
+              <thead class="table-active">
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Characteristics</th>
+                  <th scope="col">Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">1</th>
+                  <td>Email</td>
+                  <td>{{user.email}}</td>
+                </tr>
+                <tr>
+                  <th scope="row">2</th>
+                  <td>User ID</td>
+                  <td>USER2026-{{user.uid}}</td>
+                </tr>
+                <tr>
+                  <th scope="row">3</th>
+                  <td>Gender</td>
+                  <td>{{user.gender || 'N/A'}}</td> 
+                </tr>
+                <tr>
+                  <th scope="row">4</th>
+                  <td>Role</td>
+                  <td><span>{{authService.getUserRole().join(', ')}}</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">5</th>
+                  <td>Status</td>
+                  <td>{{user.enabled ? 'ACTIVE' : 'DISABLED'}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </mat-card-content>
+ 
+  <mat-card-actions class="justify-content-center">
+    <button mat-raised-button appearance="outlined" color="primary" [routerLink]="authService.hasRole('ROLE_ADMIN') ? '/admin/update-user' : '/user/update-user'">UPDATE</button>
+    <button mat-raised-button appearance="outlined" color="accent" class="m-2" (click)="toggleShare()">SHARE</button>
+  </mat-card-actions>
+  
+  <mat-card-footer *ngIf="showQr" class="text-center pb-4 animate__animated animate__fadeIn">
+    <hr class="w-75 mx-auto text-muted">
+    <h4 class="text-primary mt-3">Scan to view Digital Business Card</h4>
+    
+    <div class="p-3 bg-white d-inline-block rounded shadow-sm border mt-2">
+      <qrcode 
+        [qrdata]="shareUrl" 
+        [width]="200" 
+        [errorCorrectionLevel]="'M'">
+      </qrcode>
+    </div>
+    
+    <div class="mt-3">
+      <p class="text-muted mb-1 small">Or share this link:</p>
+      <a [href]="shareUrl" target="_blank" class="text-decoration-none fw-bold">{{ shareUrl }}</a>
+    </div>
+  </mat-card-footer>
+</mat-card>

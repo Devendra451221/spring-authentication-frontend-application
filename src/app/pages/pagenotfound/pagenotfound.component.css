@@ -1,0 +1,17 @@
+.error-container {
+  max-width: 600px;
+  width: 90%;
+  border: 1px solid #eaeaea;
+}
+
+.error-code {
+  font-size: 8rem; /* Makes the 404 massive */
+  letter-spacing: -5px;
+  text-shadow: 4px 4px 0px rgba(63, 81, 181, 0.1); /* Assuming primary is indigo-ish */
+  margin-bottom: 0;
+  line-height: 1;
+}
+
+.lead {
+  font-size: 1.1rem;
+}

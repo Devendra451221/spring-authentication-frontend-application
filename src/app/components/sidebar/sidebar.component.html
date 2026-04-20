@@ -1,0 +1,28 @@
+<mat-card class="shadow-sm">
+    <mat-action-list>
+        <div mat-subheader>Navigation Menu</div>
+
+        <button mat-list-item [routerLink]="authService.hasRole('ROLE_ADMIN') ? '/admin' : '/user'">
+            <mat-icon matListItemIcon>home</mat-icon>
+            <span matListItemTitle>Home</span>
+        </button>
+
+        <button mat-list-item [routerLink]="authService.hasRole('ROLE_ADMIN') ? '/admin/profile' : '/user/profile'">
+            <mat-icon matListItemIcon>account_circle</mat-icon>
+            <span matListItemTitle>My Profile</span>
+        </button>
+
+        <button mat-list-item [routerLink]="authService.hasRole('ROLE_ADMIN') ? '/admin/settings' : '/user/settings'">
+            <mat-icon matListItemIcon>settings</mat-icon>
+            <span matListItemTitle>Settings</span>
+        </button>
+
+        <mat-divider></mat-divider>
+
+        <button mat-list-item (click)="logout()" style="color: #d32f2f;">
+            <mat-icon matListItemIcon>logout</mat-icon>
+            <span matListItemTitle>Logout</span>
+        </button>
+
+    </mat-action-list>
+</mat-card>
